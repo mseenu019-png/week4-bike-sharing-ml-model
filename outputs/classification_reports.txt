@@ -1,0 +1,28 @@
+============================================================
+WEEK 4 BIKE SHARING ML: CLASSIFICATION REPORTS
+============================================================
+
+MODEL: Logistic Regression
+----------------------------------------
+                 precision    recall  f1-score   support
+
+ Low Demand (0)     0.9012    0.9012    0.9012        81
+High Demand (1)     0.8788    0.8788    0.8788        66
+
+       accuracy                         0.8912       147
+      macro avg     0.8900    0.8900    0.8900       147
+   weighted avg     0.8912    0.8912    0.8912       147
+
+
+MODEL: Decision Tree
+----------------------------------------
+                 precision    recall  f1-score   support
+
+ Low Demand (0)     0.8916    0.9136    0.9024        81
+High Demand (1)     0.8906    0.8636    0.8769        66
+
+       accuracy                         0.8912       147
+      macro avg     0.8911    0.8886    0.8897       147
+   weighted avg     0.8911    0.8912    0.8910       147
+
+

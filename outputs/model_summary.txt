@@ -1,0 +1,50 @@
+======================================================================
+WEEK 4 BIKE SHARING MACHINE LEARNING MODEL SUMMARY
+======================================================================
+
+1. PROBLEM FORMULATION & DATASET
+   - Target Variable: high_demand (1 = High Demand, 0 = Low Demand)
+   - Training Threshold (Median): 4577.50 total daily rides
+   - Train/Test Split: 80% Train (584 days), 20% Test (147 days)
+   - Random Seed: 42
+
+2. 5-FOLD STRATIFIED CROSS-VALIDATION RESULTS (TRAINING DATA)
+----------------------------------------------------------------------
+              Model  CV_Accuracy_Mean  CV_Accuracy_Std  CV_Precision_Mean  CV_Precision_Std  CV_Recall_Mean  CV_Recall_Std  CV_F1_Mean  CV_F1_Std  CV_ROC_AUC_Mean  CV_ROC_AUC_Std  Train_Accuracy_Mean  Train_F1_Mean  Train_ROC_AUC_Mean
+Logistic Regression          0.869791         0.037544           0.860301          0.027420        0.883869       0.072221    0.870422   0.041175         0.943901        0.017203             0.893830       0.895298            0.960492
+      Decision Tree          0.842411         0.019712           0.818788          0.040908        0.886616       0.072789    0.848209   0.022943         0.917575        0.009003             0.884417       0.887435            0.957545
+
+3. TEST SET PERFORMANCE COMPARISON
+----------------------------------------------------------------------
+              Model  Test_Accuracy  Test_Precision  Test_Recall  Test_F1  Test_ROC_AUC  TN  FP  FN  TP
+Logistic Regression       0.891156        0.878788     0.878788 0.878788      0.954920  73   8   8  58
+      Decision Tree       0.891156        0.890625     0.863636 0.876923      0.960438  74   7   9  57
+
+4. OVERFITTING / UNDERFITTING DIAGNOSTICS
+----------------------------------------------------------------------
+              Model  Train_Accuracy  Test_Accuracy  Overfit_Gap_Accuracy  Train_F1  Test_F1  Overfit_Gap_F1
+Logistic Regression        0.893836       0.891156              0.002679  0.895270 0.878788        0.016482
+      Decision Tree        0.893836       0.891156              0.002679  0.894198 0.876923        0.017275
+
+5. TOP 8 PREDICTIVE FEATURES (DECISION TREE)
+----------------------------------------------------------------------
+            Feature  DT_Importance  LR_Coefficient
+        temperature       0.401424        1.676180
+             year_1       0.277347        3.551610
+           season_4       0.096132        2.308951
+           season_2       0.065828        1.228184
+           humidity       0.057369       -0.939933
+feeling_temperature       0.052360        0.441385
+          windspeed       0.036751       -0.558836
+          weather_3       0.012788       -1.467719
+
+6. ERROR BREAKDOWN
+----------------------------------------------------------------------
+   - Logistic Regression: Total Errors = 16/147 (10.88%)
+     * False Positives: 8 (50.0% of errors)
+     * False Negatives: 8 (50.0% of errors)
+   - Decision Tree: Total Errors = 16/147 (10.88%)
+     * False Positives: 7 (43.8% of errors)
+     * False Negatives: 9 (56.2% of errors)
+
+======================================================================
